@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🌿</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg,
+        #071f17, #123d2b, #245b3c);
+    color: #f0ffe9;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.leaf {
+    position: absolute;
+    font-size: 30px;
+    opacity: .45;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.small-title {
+    color: #b8e6a7;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 65px);
+    color: #d8f7bd;
+    text-shadow: 0 0 25px #8bcf83;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #8bcf83; }
+    to { text-shadow: 0 0 35px #b9ff9e; }
+}
+
+.name {
+    font-size: 27px;
+    color: #a8e69c;
+    margin: 15px 0;
+    letter-spacing: 3px;
+}
+
+.description {
+    max-width: 450px;
+    line-height: 1.8;
+    color: #d3e9d0;
+    margin: 15px 0 25px;
+}
+
+.flower {
+    font-size: 55px;
+    margin: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+button {
+    padding: 14px 30px;
+    border: 1px solid #b7e7a5;
+    border-radius: 30px;
+    background: #a5d68c;
+    color: #123b25;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #e1ffcf;
+    transform: scale(1.08);
+}
+
+.card {
+    display: none;
+    max-width: 450px;
+    width: 100%;
+    padding: 30px 25px;
+    margin-top: 25px;
+    border: 1px solid #a8d69b;
+    border-radius: 20px;
+    background: rgba(9, 40, 26, .85);
+    box-shadow: 0 0 30px #477d4c66;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card h2 {
+    color: #c7f5ac;
+    margin-bottom: 20px;
+}
+
+.card p {
+    line-height: 1.9;
+    color: #e1f2dc;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #a8c9a3;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<div class="container">
+
+    <div class="small-title">
+        A SPECIAL DAY FOR SOMEONE SPECIAL
+    </div>
+
+    <div class="flower">🌿🌸🍃</div>
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">GITA</div>
+
+    <button onclick="openCard()">
+        Buka Ucapan 🌷
+    </button>
+
+    <div class="card" id="card">
+        <h2>For You 🌻</h2>
+
+        <p>
+            Selamat ulang tahun git 🎂
+            <br><br>
+            Semoga di usia barumu ini, kamu selalu
+            diberikan kesehatan, kebahagiaan,
+            dan keberuntungan.
+            <br><br>
+            Semoga semua impianmu perlahan menjadi
+            kenyataan. Ohya, kamu bikin ktp nya kapan?
+            <br><br>
+            Semoga kamu panjang umur dan sehat selalu
+            <br><br>
+            <b>Enjoy Your Special Day! 💚</b>
+        </p>
+    </div>
+
+    <div class="footer">
+        MADE WITH GOOD WISHES 🍀
+    </div>
+
+</div>
+
+<script>
+function openCard() {
+    const card = document.getElementById("card");
+
+    card.style.display = "block";
+
+    card.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// Animasi daun jatuh
+const background = document.getElementById("background");
+
+const leaves = ["🍃", "🌿", "🍂", "🌱"];
+
+for (let i = 0; i < 25; i++) {
+    const leaf = document.createElement("div");
+
+    leaf.className = "leaf";
+    leaf.innerHTML =
+        leaves[Math.floor(Math.random() * leaves.length)];
+
+    leaf.style.left = Math.random() * 100 + "%";
+    leaf.style.animationDuration =
+        (5 + Math.random() * 10) + "s";
+
+    leaf.style.animationDelay =
+        (Math.random() * 10) + "s";
+
+    background.appendChild(leaf);
+}
+</script>
+
+</body>
+</html>
